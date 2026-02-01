@@ -1,137 +1,235 @@
-@font-face {
-    font-family: 'HarmonyOS Sans SC';
-    src: url('../fonts/HarmonyOS_SansSC_Medium.ttf') format('truetype');
-}
+/* ==========================================================================
+   DRAMA MODE - PREMIUM THEME VARIATION
+   Clean green accent for international content
+   Seamlessly integrates with premium-style.css
+   ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   DRAMA MODE COLOR OVERRIDES
+   -------------------------------------------------------------------------- */
 :root {
-    --primary-bg: #000000; /* Black background */
-    --secondary-bg: #1a1a1a;
-    --sidebar-bg: #101010;
-    --accent-color: #333333;
-    --highlight-color: #C0FAA0; /* New accent color */
-    --text-color: #dcdce4;
-    --text-secondary-color: #a0a0b8;
-    --font-family: 'HarmonyOS Sans SC', sans-serif;
-    --border-radius: 8px;
+    /* Drama Mode Accent - Soft Mint Green (elegant, not neon) */
+    --drama-accent: #8FD9A8;
+    --drama-accent-dim: rgba(143, 217, 168, 0.16);
+    --drama-accent-glow: rgba(143, 217, 168, 0.24);
+    --drama-accent-dark: #6BC48A;
 }
 
-/* Hide original controls and tips in drama mode */
+/* --------------------------------------------------------------------------
+   VISIBILITY TOGGLES
+   -------------------------------------------------------------------------- */
+/* Hide main controls in drama mode */
 .drama-mode .controls-wrapper,
-.drama-mode .usage-tips {
+.drama-mode .usage-tips:not(.drama-mode .drama-controls .usage-tips):not(#youku-custom-page .usage-tips) {
     display: none;
 }
 
-/* Show new controls in drama mode */
+/* Hidden by default, shown via JS adding .active class */
 .drama-controls {
-    display: none; /* Hidden by default */
+    display: none;
 }
 
+.drama-controls.active,
 .drama-mode .drama-controls {
-    display: block; /* Shown in drama mode */
+    display: block;
     -webkit-app-region: no-drag;
 }
 
-.drama-mode .logo {
-    color: var(--highlight-color);
-}
-
+/* --------------------------------------------------------------------------
+   LOGO - Drama Mode Color Shift
+   -------------------------------------------------------------------------- */
 .drama-mode .logo-icon {
-    color: var(--highlight-color);
+    color: var(--drama-accent);
+    filter: drop-shadow(0 0 8px var(--drama-accent-glow));
 }
 
-.drama-mode .action-button {
-    background: var(--highlight-color);
-    color: #000; /* Black text for better contrast */
+.drama-mode .logo-text {
+    color: var(--drama-accent);
+    text-shadow: 0 0 24px var(--drama-accent-glow);
 }
 
-.drama-mode .action-button:hover {
-    background: #a9e08a;
-    box-shadow: 0 0 15px rgba(192, 250, 160, 0.4);
+/* --------------------------------------------------------------------------
+   BUTTONS - Drama Mode Accent
+   -------------------------------------------------------------------------- */
+.drama-mode .action-button:not(.secondary) {
+    background: linear-gradient(135deg, var(--drama-accent) 0%, var(--drama-accent-dark) 100%);
+    color: #0A0A0A;
+}
+
+.drama-mode .action-button:not(.secondary):hover {
+    box-shadow: 0 0 32px var(--drama-accent-glow), 0 4px 24px rgba(0, 0, 0, 0.48);
+}
+
+.drama-mode .action-button.secondary:hover {
+    border-color: var(--drama-accent);
+    box-shadow: 0 0 16px var(--drama-accent-dim);
+}
+
+.drama-mode #drama-mode-button:hover {
+    border-color: var(--drama-accent);
+}
+
+/* --------------------------------------------------------------------------
+   INPUT & SELECT - Drama Mode Focus States
+   -------------------------------------------------------------------------- */
+.drama-mode select:focus {
+    border-color: var(--drama-accent);
+    box-shadow: 0 0 0 3px var(--drama-accent-dim);
+}
+
+.drama-mode #url-input:focus {
+    border-color: var(--drama-accent);
+    box-shadow: 0 0 0 3px var(--drama-accent-dim);
 }
 
 .drama-mode #go-button:hover {
-    background: var(--highlight-color);
-    color: #000;
+    background: var(--drama-accent);
+    border-color: var(--drama-accent);
+    color: #0A0A0A;
 }
 
-.drama-mode .nav-button:hover {
-    color: var(--highlight-color);
+/* --------------------------------------------------------------------------
+   NAVIGATION - Drama Mode Hover States
+   -------------------------------------------------------------------------- */
+.drama-mode .nav-button:hover:not(:disabled) {
+    color: var(--drama-accent);
 }
 
 .drama-mode .window-control-button#close-button:hover {
-    background: var(--highlight-color);
-    color: #000;
+    background: var(--drama-accent);
+    color: #0A0A0A;
+}
+
+/* --------------------------------------------------------------------------
+   TIPS & CARDS - Drama Mode Accent
+   -------------------------------------------------------------------------- */
+.drama-mode .usage-tips h4,
+.drama-mode .drama-usage-tips h4 {
+    color: var(--drama-accent);
+}
+
+.drama-mode .usage-tips li::before,
+.drama-mode .drama-usage-tips li::before {
+    background: var(--drama-accent);
+}
+
+.drama-mode .usage-tips li a,
+.drama-mode .drama-usage-tips li a {
+    color: var(--drama-accent);
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER - Drama Mode Link Color
+   -------------------------------------------------------------------------- */
+.drama-mode .footer a:hover {
+    color: var(--drama-accent);
+}
+
+.drama-mode #check-update-button:hover {
+    border-color: var(--drama-accent);
+    color: var(--drama-accent);
+}
+
+/* --------------------------------------------------------------------------
+   YOUKU PAGE - Drama Mode Styling
+   -------------------------------------------------------------------------- */
+.drama-mode #youku-custom-page {
+    background:
+        radial-gradient(ellipse at center top, var(--drama-accent-dim) 0%, transparent 50%),
+        var(--color-void, #0A0A0A);
 }
 
 .drama-mode #youku-custom-page .icon-container {
-    color: var(--highlight-color);
-    filter: drop-shadow(0 0 15px var(--highlight-color));
+    color: var(--drama-accent);
+}
+
+.drama-mode #youku-custom-page h2 {
+    color: var(--drama-accent);
+    text-shadow: 0 0 32px var(--drama-accent-glow);
 }
 
 .drama-mode #youku-custom-page input[type="text"]:focus {
-    border-color: var(--highlight-color);
-    box-shadow: 0 0 20px rgba(192, 250, 160, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    border-color: var(--drama-accent);
+    box-shadow: 0 0 0 4px var(--drama-accent-dim);
 }
 
-.drama-mode #youku-custom-page .usage-tips li::before {
-    color: var(--highlight-color);
+/* --------------------------------------------------------------------------
+   SCROLLBAR - Drama Mode Accent
+   -------------------------------------------------------------------------- */
+.drama-mode ::-webkit-scrollbar-thumb:hover {
+    background: var(--drama-accent-dim);
 }
 
-/* Transition effect */
-.container {
+/* --------------------------------------------------------------------------
+   LOADING SPINNER - Drama Mode Color
+   -------------------------------------------------------------------------- */
+.drama-mode .spinner {
+    border-top-color: var(--drama-accent);
+}
+
+/* --------------------------------------------------------------------------
+   SMOOTH TRANSITIONS
+   -------------------------------------------------------------------------- */
+.container,
+.sidebar,
+.top-bar,
+.main-content {
     transition: background-color 0.5s ease;
 }
 
-.sidebar, .top-bar, .main-content {
-    transition: background-color 0.5s ease;
-}
-
-.logo, .action-button, .nav-button, .window-control-button, ::-webkit-scrollbar-thumb {
+.logo-icon,
+.logo-text,
+.action-button,
+.nav-button,
+.window-control-button,
+select,
+#url-input,
+#go-button,
+.usage-tips h4,
+.drama-usage-tips h4,
+.footer a,
+.spinner {
     transition: all 0.3s ease;
 }
 
+/* Animation for mode toggle */
+@keyframes accentPulse {
 
+    0%,
+    100% {
+        opacity: 1;
+    }
 
-.drama-mode .footer a:hover {
-    color: var(--highlight-color);
+    50% {
+        opacity: 0.8;
+    }
 }
 
-/* --- Drama Mode Usage Tips --- */
+.drama-mode .logo-icon {
+    animation: accentPulse 2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   DRAMA USAGE TIPS - Consistent with Premium Theme
+   Note: Base styles are in premium-style.css, these are drama-specific
+   -------------------------------------------------------------------------- */
 .drama-usage-tips {
-    margin-top: clamp(15px, 2.5vh, 25px);
-    padding: 15px;
-    background-color: var(--accent-color);
-    border-radius: var(--border-radius);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background: var(--surface-card, rgba(26, 26, 26, 0.72));
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
 }
 
-.drama-usage-tips h4 {
-   color: var(--highlight-color);
-   font-size: clamp(14px, 2vh, 16px);
-   margin-bottom: 15px;
-   text-align: center;
+.drama-mode .drama-usage-tips h4 {
+    color: var(--drama-accent);
 }
 
-.drama-usage-tips ul {
-   list-style: none;
-   padding-left: 0;
+.drama-mode .drama-usage-tips li::before {
+    background: var(--drama-accent);
 }
 
-.drama-usage-tips li {
-   font-size: clamp(12px, 1.6vh, 14px);
-   color: var(--text-secondary-color);
-   margin-bottom: 12px;
-   line-height: 1.6;
+.drama-mode .drama-usage-tips a {
+    color: var(--drama-accent);
 }
 
-.drama-usage-tips a {
-    color: var(--highlight-color);
-    text-decoration: none;
-    font-weight: 600;
+.drama-mode .drama-usage-tips a:hover {
+    opacity: 0.8;
 }
-
-.drama-usage-tips a:hover {
-    text-decoration: underline;
-}
-
-

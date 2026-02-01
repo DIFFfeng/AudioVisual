@@ -1,0 +1,1013 @@
+/* ==========================================================================
+   AUDIOVISUAL PREMIUM - CINEMATIC DARK MODE
+   Inspired by Netflix & Apple TV aesthetics
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   GOOGLE FONTS - Long Cang for Artistic Title
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+/* --------------------------------------------------------------------------
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   Easy to customize color palette
+   -------------------------------------------------------------------------- */
+:root {
+    /* === CORE COLORS === */
+    --color-black: #000000;
+    --color-void: #0A0A0A;
+    --color-carbon: #0F0F0F;
+    --color-charcoal: #141414;
+    --color-graphite: #1A1A1A;
+    --color-slate: #222222;
+    --color-ash: #2A2A2A;
+    --color-smoke: #333333;
+
+    /* === TEXT COLORS === */
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.72);
+    --text-tertiary: rgba(255, 255, 255, 0.48);
+    --text-muted: rgba(255, 255, 255, 0.32);
+
+    /* === ACCENT COLORS (Warm & Sophisticated) === */
+    --accent-gold: #C9A962;
+    --accent-gold-dim: rgba(201, 169, 98, 0.16);
+    --accent-gold-glow: rgba(201, 169, 98, 0.32);
+    --accent-warm: #E5A555;
+    --accent-ember: #E85D4C;
+
+    /* === SURFACE COLORS === */
+    --surface-primary: var(--color-void);
+    --surface-elevated: var(--color-charcoal);
+    --surface-card: rgba(26, 26, 26, 0.72);
+    --surface-glass: rgba(42, 42, 42, 0.48);
+    --surface-overlay: rgba(0, 0, 0, 0.72);
+
+    /* === BORDER & DIVIDER === */
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-default: rgba(255, 255, 255, 0.10);
+    --border-focus: rgba(255, 255, 255, 0.24);
+
+    /* === SHADOWS === */
+    --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --shadow-medium: 0 4px 24px rgba(0, 0, 0, 0.48);
+    --shadow-deep: 0 8px 48px rgba(0, 0, 0, 0.64);
+    --shadow-glow: 0 0 32px rgba(201, 169, 98, 0.12);
+
+    /* === TYPOGRAPHY === */
+    --font-title: 'Long Cang', cursive;
+    --font-system: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+
+    /* === SPACING === */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    /* === RADIUS === */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* === TRANSITIONS === */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* === BLUR (Frosted Glass) === */
+    --blur-subtle: blur(8px);
+    --blur-medium: blur(16px);
+    --blur-heavy: blur(24px);
+
+    /* === SIDEBAR DIMENSIONS === */
+    --sidebar-width: 280px;
+    --topbar-height: 56px;
+}
+
+/* --------------------------------------------------------------------------
+   RESET & BASE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-system);
+    font-size: 15px;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    background-color: var(--color-black);
+    color: var(--text-primary);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Selection */
+::selection {
+    background: var(--accent-gold);
+    color: var(--color-black);
+}
+
+/* --------------------------------------------------------------------------
+   SCROLLBAR - Ultra Minimal
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-full);
+    transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   LAYOUT - Main Container
+   -------------------------------------------------------------------------- */
+.container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    background: var(--surface-primary);
+    position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   SIDEBAR - Fixed Height, No Overflow
+   Critical: Sidebar must NEVER exceed viewport height
+   -------------------------------------------------------------------------- */
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    height: 100vh;
+    max-height: 100vh;
+    background: var(--surface-glass);
+    backdrop-filter: var(--blur-heavy);
+    -webkit-backdrop-filter: var(--blur-heavy);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    -webkit-app-region: drag;
+    transition: width var(--transition-smooth), background-color 0.5s ease;
+    position: relative;
+    z-index: 100;
+    /* HIGH z-index to stay above webview */
+    overflow: hidden;
+    /* Prevent any overflow */
+    flex-shrink: 0;
+}
+
+.sidebar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.02) 0%,
+            transparent 50%,
+            rgba(0, 0, 0, 0.16) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Sidebar content wrapper - scrollable middle section */
+.sidebar-scaler {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    /* Critical for flex overflow */
+    padding: var(--spacing-lg) var(--spacing-md);
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   LOGO - Artistic Chinese Font
+   -------------------------------------------------------------------------- */
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-subtle);
+    -webkit-app-region: no-drag;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--accent-gold);
+    filter: drop-shadow(0 0 8px var(--accent-gold-glow));
+    transition: transform var(--transition-smooth), filter var(--transition-smooth), color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.logo:hover .logo-icon {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 12px var(--accent-gold-glow));
+}
+
+.logo-text {
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+    text-shadow: 0 0 24px var(--accent-gold-glow);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   CONTROL GROUPS
+   -------------------------------------------------------------------------- */
+.controls-wrapper,
+.drama-controls {
+    -webkit-app-region: no-drag;
+    flex-shrink: 0;
+}
+
+.control-group {
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-size: 11px;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    transition: color var(--transition-fast);
+}
+
+.control-group:hover label,
+.control-group:focus-within label {
+    color: var(--text-secondary);
+}
+
+.no-drag {
+    -webkit-app-region: no-drag;
+}
+
+/* --------------------------------------------------------------------------
+   SELECT - Premium Dropdown with Custom Option Colors
+   -------------------------------------------------------------------------- */
+select {
+    width: 100%;
+    padding: 11px 36px 11px 14px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-system);
+    font-size: 13px;
+    font-weight: var(--font-weight-normal);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    -webkit-appearance: none;
+    appearance: none;
+    /* Force browser to use dark theme for native popup */
+    color-scheme: dark;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C9A962' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+}
+
+select:hover {
+    border-color: var(--border-focus);
+    background-color: var(--color-slate);
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-dim);
+}
+
+/* Custom option styling - removes default blue */
+select option {
+    background-color: var(--color-charcoal);
+    color: var(--text-primary);
+    padding: 12px 14px;
+    font-size: 13px;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+    background: linear-gradient(to right, var(--accent-gold-dim), var(--color-graphite));
+    color: var(--text-primary);
+}
+
+/* For Webkit browsers - custom dropdown arrow color */
+select::-ms-expand {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   BUTTONS - Premium Actions
+   -------------------------------------------------------------------------- */
+.action-button {
+    width: 100%;
+    padding: 12px 18px;
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-warm) 100%);
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-black);
+    font-family: var(--font-system);
+    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.action-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.action-button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glow), var(--shadow-medium);
+}
+
+.action-button:hover::before {
+    opacity: 1;
+}
+
+.action-button:active {
+    transform: translateY(0);
+}
+
+.button-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+
+.button-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.button-text {
+    white-space: nowrap;
+}
+
+/* Secondary Button Style */
+.action-button.secondary {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+}
+
+.action-button.secondary:hover {
+    border-color: var(--accent-gold);
+    background: var(--color-slate);
+    box-shadow: var(--shadow-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   TIPS / INFO CARDS - Compact for sidebar
+   -------------------------------------------------------------------------- */
+.usage-tips,
+.drama-usage-tips {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--surface-card);
+    backdrop-filter: var(--blur-subtle);
+    -webkit-backdrop-filter: var(--blur-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    -webkit-app-region: no-drag;
+    flex-shrink: 0;
+}
+
+.usage-tips h4,
+.drama-usage-tips h4 {
+    font-size: 10px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.usage-tips ul,
+.drama-usage-tips ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.usage-tips li,
+.drama-usage-tips li {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-bottom: 6px;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 12px;
+    transition: color var(--transition-fast);
+}
+
+.usage-tips li:last-child,
+.drama-usage-tips li:last-child {
+    margin-bottom: 0;
+}
+
+.usage-tips li::before,
+.drama-usage-tips li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 3px;
+    height: 3px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    opacity: 0.64;
+}
+
+.usage-tips li strong,
+.drama-usage-tips li strong {
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.usage-tips li a,
+.drama-usage-tips li a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+}
+
+.usage-tips li a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER - Fixed at bottom, never overflow
+   -------------------------------------------------------------------------- */
+.footer {
+    margin-top: auto;
+    padding: var(--spacing-md);
+    padding-bottom: var(--spacing-lg);
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    -webkit-app-region: no-drag;
+    flex-shrink: 0;
+    background: var(--surface-glass);
+}
+
+.footer a {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    letter-spacing: 0.25px;
+}
+
+.footer a:hover {
+    color: var(--accent-gold);
+}
+
+#update-toast-container {
+    position: relative;
+    margin-bottom: var(--spacing-sm);
+}
+
+#update-notification-area {
+    min-height: 0 !important;
+    margin-bottom: var(--spacing-sm) !important;
+}
+
+#check-update-button {
+    padding: 8px 14px;
+    font-size: 11px;
+    background: transparent;
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+}
+
+#check-update-button:hover {
+    border-color: var(--text-tertiary);
+    color: var(--text-primary);
+    background: var(--surface-elevated);
+}
+
+/* --------------------------------------------------------------------------
+   MAIN CONTENT AREA
+   -------------------------------------------------------------------------- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-primary);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    /* Lower than sidebar */
+}
+
+/* --------------------------------------------------------------------------
+   TOP BAR - Frosted Navigation
+   -------------------------------------------------------------------------- */
+.top-bar {
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--spacing-md);
+    gap: var(--spacing-sm);
+    background: var(--surface-glass);
+    backdrop-filter: var(--blur-medium);
+    -webkit-backdrop-filter: var(--blur-medium);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+    -webkit-app-region: drag;
+    position: relative;
+    z-index: 50;
+    transition: background-color 0.5s ease;
+}
+
+.browser-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    -webkit-app-region: no-drag;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.nav-button svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+.nav-button:hover:not(:disabled) {
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+}
+
+.nav-button:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* URL Input */
+#url-input {
+    flex: 1;
+    padding: 9px 14px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    font-family: var(--font-system);
+    font-size: 13px;
+    -webkit-app-region: no-drag;
+    transition: all var(--transition-fast);
+}
+
+#url-input::placeholder {
+    color: var(--text-muted);
+}
+
+#url-input:hover {
+    border-color: var(--border-default);
+}
+
+#url-input:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-dim);
+}
+
+/* Go Button */
+#go-button {
+    padding: 9px 20px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-family: var(--font-system);
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    transition: all var(--transition-fast);
+}
+
+#go-button:hover {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--color-black);
+}
+
+/* Window Controls */
+.window-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-left: var(--spacing-sm);
+    -webkit-app-region: no-drag;
+}
+
+.window-control-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.window-control-button svg {
+    width: 13px;
+    height: 13px;
+}
+
+.window-control-button:hover {
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+}
+
+.window-control-button#close-button:hover {
+    background: var(--accent-ember);
+    color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   YOUKU CUSTOM PAGE - Cinematic Centered Layout
+   -------------------------------------------------------------------------- */
+#youku-custom-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: var(--spacing-2xl);
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center top, rgba(201, 169, 98, 0.04) 0%, transparent 50%),
+        var(--surface-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+#youku-custom-page .icon-container {
+    margin-bottom: var(--spacing-xl);
+    color: var(--accent-gold);
+    opacity: 0.64;
+}
+
+#youku-custom-page .icon-container svg {
+    width: 64px;
+    height: 64px;
+    stroke-width: 1.25;
+}
+
+#youku-custom-page h2 {
+    font-family: var(--font-title);
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 0 32px var(--accent-gold-glow);
+}
+
+#youku-custom-page p {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    margin-bottom: var(--spacing-xl);
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+#youku-custom-page input[type="text"] {
+    width: 100%;
+    max-width: 560px;
+    padding: 16px 24px;
+    font-size: 14px;
+    font-family: var(--font-system);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xl);
+    transition: all var(--transition-smooth);
+}
+
+#youku-custom-page input[type="text"]::placeholder {
+    color: var(--text-muted);
+}
+
+#youku-custom-page input[type="text"]:hover {
+    border-color: var(--border-focus);
+}
+
+#youku-custom-page input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 4px var(--accent-gold-dim);
+}
+
+#youku-custom-page .usage-tips {
+    width: 100%;
+    max-width: 560px;
+    text-align: left;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    padding: var(--spacing-lg);
+}
+
+#youku-custom-page .usage-tips h4 {
+    font-size: 11px;
+    margin-bottom: var(--spacing-md);
+}
+
+#youku-custom-page .usage-tips li {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#youku-custom-page .usage-tips li::before {
+    top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   LOADING OVERLAY - Minimal Spinner
+   -------------------------------------------------------------------------- */
+#loading-overlay {
+    position: fixed;
+    top: var(--topbar-height);
+    left: var(--sidebar-width);
+    right: 0;
+    bottom: 0;
+    background: var(--surface-overlay);
+    backdrop-filter: var(--blur-medium);
+    -webkit-backdrop-filter: var(--blur-medium);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity var(--transition-smooth);
+}
+
+#loading-overlay.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--border-default);
+    border-top-color: var(--accent-gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   DRAMA MODE - Toggle Section
+   -------------------------------------------------------------------------- */
+.drama-controls {
+    display: none;
+    margin-top: var(--spacing-sm);
+}
+
+.drama-controls.active {
+    display: block;
+}
+
+.drama-controls .control-group {
+    margin-bottom: var(--spacing-sm);
+}
+
+.drama-controls .action-button {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+    padding: 10px 14px;
+    font-size: 12px;
+}
+
+.drama-controls .action-button:hover {
+    border-color: var(--accent-gold);
+    background: var(--color-slate);
+    box-shadow: 0 0 16px var(--accent-gold-dim);
+}
+
+.drama-controls .action-button .button-icon svg {
+    fill: var(--text-secondary);
+}
+
+#drama-mode-button {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+    margin-top: var(--spacing-sm);
+}
+
+#drama-mode-button:hover {
+    border-color: var(--accent-gold);
+    background: var(--color-slate);
+}
+
+/* --------------------------------------------------------------------------
+   VIEW TRANSITIONS
+   -------------------------------------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE - Small Windows
+   -------------------------------------------------------------------------- */
+@media (max-height: 680px) {
+    :root {
+        --sidebar-width: 260px;
+    }
+
+    .sidebar-scaler {
+        padding: var(--spacing-md) var(--spacing-sm);
+    }
+
+    .logo {
+        margin-bottom: var(--spacing-md);
+        padding-bottom: var(--spacing-sm);
+    }
+
+    .logo-text {
+        font-size: 22px;
+    }
+
+    .control-group {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .control-group label {
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+    select {
+        padding: 9px 32px 9px 12px;
+        font-size: 12px;
+    }
+
+    .action-button {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .usage-tips,
+    .drama-usage-tips {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        margin-top: var(--spacing-sm);
+    }
+
+    .usage-tips h4,
+    .drama-usage-tips h4 {
+        font-size: 9px;
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .usage-tips li,
+    .drama-usage-tips li {
+        font-size: 10px;
+        margin-bottom: 4px;
+        line-height: 1.4;
+    }
+
+    .footer {
+        padding: var(--spacing-sm);
+        padding-bottom: var(--spacing-md);
+    }
+
+    #check-update-button {
+        padding: 6px 10px;
+        font-size: 10px;
+    }
+
+    .footer>a {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --sidebar-width: 260px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   ACCESSIBILITY - Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   FOCUS STATES - Keyboard Navigation
+   -------------------------------------------------------------------------- */
+:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-gold-dim);
+}

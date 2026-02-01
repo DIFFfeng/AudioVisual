@@ -51,34 +51,34 @@ app.setPath('userData', path.join(__dirname, 'userData'));
 
 // --- Widevine CDM Injection ---
 function getWidevinePath() {
-    const platform = os.platform();
-    const arch = os.arch();
-    let widevinePath = '';
-    const paths = {
-        'win32': `${os.homedir()}/AppData/Local/Google/Chrome/User Data/WidevineCdm`,
-        'darwin': `${os.homedir()}/Library/Application Support/Google/Chrome/WidevineCdm`,
-        'linux': `${os.homedir()}/.config/google-chrome/WidevineCdm`
-    };
-    if (paths[platform]) {
-        if (!fs.existsSync(paths[platform])) return null;
-        const versions = fs.readdirSync(paths[platform]).filter(f => fs.statSync(`${paths[platform]}/${f}`).isDirectory());
-        if (versions.length > 0) {
-            const latestVersion = versions.sort().pop();
-            let cdmPath = '';
-            if (platform === 'win32') cdmPath = `${paths[platform]}/${latestVersion}/_platform_specific/win_${arch === 'x64' ? 'x64' : 'x86'}/widevinecdm.dll`;
-            else if (platform === 'darwin') cdmPath = `${paths[platform]}/${latestVersion}/_platform_specific/mac_${arch}/libwidevinecdm.dylib`;
-            else if (platform === 'linux') cdmPath = `${paths[platform]}/${latestVersion}/_platform_specific/linux_${arch}/libwidevinecdm.so`;
-            if (fs.existsSync(cdmPath)) return { path: cdmPath, version: latestVersion };
-        }
+  const platform = os.platform();
+  const arch = os.arch();
+  let widevinePath = '';
+  const paths = {
+    'win32': `${os.homedir()}/AppData/Local/Google/Chrome/User Data/WidevineCdm`,
+    'darwin': `${os.homedir()}/Library/Application Support/Google/Chrome/WidevineCdm`,
+    'linux': `${os.homedir()}/.config/google-chrome/WidevineCdm`
+  };
+  if (paths[platform]) {
+    if (!fs.existsSync(paths[platform])) return null;
+    const versions = fs.readdirSync(paths[platform]).filter(f => fs.statSync(`${paths[platform]}/${f}`).isDirectory());
+    if (versions.length > 0) {
+      const latestVersion = versions.sort().pop();
+      let cdmPath = '';
+      if (platform === 'win32') cdmPath = `${paths[platform]}/${latestVersion}/_platform_specific/win_${arch === 'x64' ? 'x64' : 'x86'}/widevinecdm.dll`;
+      else if (platform === 'darwin') cdmPath = `${paths[platform]}/${latestVersion}/_platform_specific/mac_${arch}/libwidevinecdm.dylib`;
+      else if (platform === 'linux') cdmPath = `${paths[platform]}/${latestVersion}/_platform_specific/linux_${arch}/libwidevinecdm.so`;
+      if (fs.existsSync(cdmPath)) return { path: cdmPath, version: latestVersion };
     }
-    return null;
+  }
+  return null;
 }
 const widevineInfo = getWidevinePath();
 if (widevineInfo) {
-    app.commandLine.appendSwitch('widevine-cdm-path', widevineInfo.path);
-    app.commandLine.appendSwitch('widevine-cdm-version', widevineInfo.version);
+  app.commandLine.appendSwitch('widevine-cdm-path', widevineInfo.path);
+  app.commandLine.appendSwitch('widevine-cdm-version', widevineInfo.version);
 } else {
-    console.error('Widevine CDM not found.');
+  console.error('Widevine CDM not found.');
 }
 
 let mainWindow;
@@ -89,60 +89,60 @@ const scrollbarCss = fs.readFileSync(path.join(__dirname, 'assets', 'css', 'view
 // --- Pre-rendering Logic ---
 const preloadedViews = new Map(); // Stores fully rendered BrowserViews
 const dramaSites = [
-    'https://www.netflixgc.com/',
-    'https://www.7.movie/',
-    'https://kunzejiaoyu.net/',
-    'https://gaze.run/'
+  'https://www.netflixgc.com/',
+  'https://www.7.movie/',
+  'https://kunzejiaoyu.net/',
+  'https://gaze.run/'
 ];
 
 async function preloadSites() {
-    console.log('Starting pre-rendering of drama sites...');
-    const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  console.log('Starting pre-rendering of drama sites...');
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-    for (const url of dramaSites) {
-        try {
-            console.log(`Pre-rendering ${url}`);
-            const ghostView = new BrowserView({
-                webPreferences: {
-                    contextIsolation: true,
-                    nodeIntegration: false,
-                    preload: path.join(__dirname, 'assets', 'js', 'preload-web.js'),
-                    plugins: true
-                }
-            });
-
-            const loadPromise = new Promise((resolve, reject) => {
-                const handleFinish = () => {
-                    cleanup();
-                    resolve();
-                };
-                const handleFail = (event, errorCode, errorDescription) => {
-                    cleanup();
-                    if (errorCode !== -3) { // -3 is ABORTED
-                       reject(new Error(`ERR_FAILED (${errorCode}) loading '${url}': ${errorDescription}`));
-                    } else {
-                       resolve();
-                    }
-                };
-                const cleanup = () => {
-                    ghostView.webContents.removeListener('did-finish-load', handleFinish);
-                    ghostView.webContents.removeListener('did-fail-load', handleFail);
-                };
-
-                ghostView.webContents.on('did-finish-load', handleFinish);
-                ghostView.webContents.on('did-fail-load', handleFail);
-                ghostView.webContents.loadURL(url);
-            });
-
-            await loadPromise;
-            preloadedViews.set(url, ghostView); // Store the fully rendered view
-            console.log(`Finished pre-rendering ${url}`);
-        } catch (error) {
-            console.error(`Failed to pre-render ${url}:`, error);
+  for (const url of dramaSites) {
+    try {
+      console.log(`Pre-rendering ${url}`);
+      const ghostView = new BrowserView({
+        webPreferences: {
+          contextIsolation: true,
+          nodeIntegration: false,
+          preload: path.join(__dirname, 'assets', 'js', 'preload-web.js'),
+          plugins: true
         }
-        await delay(500);
+      });
+
+      const loadPromise = new Promise((resolve, reject) => {
+        const handleFinish = () => {
+          cleanup();
+          resolve();
+        };
+        const handleFail = (event, errorCode, errorDescription) => {
+          cleanup();
+          if (errorCode !== -3) { // -3 is ABORTED
+            reject(new Error(`ERR_FAILED (${errorCode}) loading '${url}': ${errorDescription}`));
+          } else {
+            resolve();
+          }
+        };
+        const cleanup = () => {
+          ghostView.webContents.removeListener('did-finish-load', handleFinish);
+          ghostView.webContents.removeListener('did-fail-load', handleFail);
+        };
+
+        ghostView.webContents.on('did-finish-load', handleFinish);
+        ghostView.webContents.on('did-fail-load', handleFail);
+        ghostView.webContents.loadURL(url);
+      });
+
+      await loadPromise;
+      preloadedViews.set(url, ghostView); // Store the fully rendered view
+      console.log(`Finished pre-rendering ${url}`);
+    } catch (error) {
+      console.error(`Failed to pre-render ${url}:`, error);
     }
-    console.log('Pre-rendering complete.');
+    await delay(500);
+  }
+  console.log('Pre-rendering complete.');
 }
 
 function attachViewEvents(targetView) {
@@ -186,7 +186,7 @@ function attachViewEvents(targetView) {
     if (targetView && targetView.webContents && !targetView.webContents.isDestroyed()) {
       console.log(`[WindowOpenHandler] Intercepted new window for URL: ${url}. Loading in current view and forcing re-parse.`);
       targetView.webContents.loadURL(url);
-      updateViewBounds(true); 
+      updateViewBounds(true);
       if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.webContents.send('fast-parse-url', url);
       }
@@ -215,9 +215,10 @@ function updateViewBounds(isVisible = true) {
     view.setBounds({ x: 0, y: 0, width: bounds.width, height: bounds.height });
   } else {
     const contentBounds = mainWindow.getContentBounds();
-    const sidebarWidth = 240;
+    // IMPORTANT: Must match CSS --sidebar-width (280px) and --topbar-height (56px)
+    const sidebarWidth = 280;
     const topBarHeight = 56;
-    
+
     if (isVisible) {
       view.setBounds({
         x: sidebarWidth,
@@ -258,7 +259,7 @@ function createNewBrowserView() {
   return newView;
 }
 
-function createWindow () {
+function createWindow() {
   const { workAreaSize } = screen.getPrimaryDisplay();
   const initialWidth = Math.min(1440, Math.round(workAreaSize.width * 0.8));
   const initialHeight = Math.min(1000, Math.round(workAreaSize.height * 0.85));
@@ -282,7 +283,7 @@ function createWindow () {
 
   mainWindow.loadFile('index.html');
   if (isDev) {
-     mainWindow.webContents.openDevTools({ mode: 'detach' });
+    mainWindow.webContents.openDevTools({ mode: 'detach' });
   }
   mainWindow.setMenu(null);
 
@@ -296,7 +297,7 @@ function createWindow () {
     else mainWindow.maximize();
   });
   ipcMain.on('close-window', () => mainWindow.close());
-  
+
   ipcMain.on('set-view-visibility', (event, visible) => {
     if (visible) {
       updateViewBounds(true);
@@ -312,34 +313,34 @@ function createWindow () {
     }
   });
 
-   ipcMain.on('navigate', async (event, { url, isPlatformSwitch, themeVars }) => {
+  ipcMain.on('navigate', async (event, { url, isPlatformSwitch, themeVars }) => {
     if (themeVars) {
-        currentThemeCss = `:root { ${Object.entries(themeVars).map(([key, value]) => `${key}: ${value}`).join('; ')} }`;
+      currentThemeCss = `:root { ${Object.entries(themeVars).map(([key, value]) => `${key}: ${value}`).join('; ')} }`;
     }
     console.log(`[Navigate] Received request for ${url}.`);
     if (view) {
-        mainWindow.removeBrowserView(view);
-        if (view.webContents && !view.webContents.isDestroyed()) {
-            view.webContents.destroy();
-        }
-        console.log('[Navigate] Old BrowserView destroyed.');
+      mainWindow.removeBrowserView(view);
+      if (view.webContents && !view.webContents.isDestroyed()) {
+        view.webContents.destroy();
+      }
+      console.log('[Navigate] Old BrowserView destroyed.');
     }
     if (preloadedViews.has(url)) {
-        console.log(`[Navigate] Using pre-rendered view for ${url}.`);
-        view = preloadedViews.get(url);
-        preloadedViews.delete(url);
+      console.log(`[Navigate] Using pre-rendered view for ${url}.`);
+      view = preloadedViews.get(url);
+      preloadedViews.delete(url);
     } else {
-        console.log(`[Navigate] Creating a fresh BrowserView for ${url}.`);
-        view = createNewBrowserView();
+      console.log(`[Navigate] Creating a fresh BrowserView for ${url}.`);
+      view = createNewBrowserView();
     }
     mainWindow.setBrowserView(view);
     updateViewBounds(false);
     if (isPlatformSwitch) {
-        await view.webContents.session.clearStorageData({ storages: ['cookies'] });
+      await view.webContents.session.clearStorageData({ storages: ['cookies'] });
     }
     view.webContents.loadURL(url);
     console.log(`[Navigate] Loading URL: ${url}`);
-});
+  });
 
   ipcMain.on('go-back', () => {
     if (view && view.webContents.canGoBack()) view.webContents.goBack();
@@ -352,7 +353,7 @@ function createWindow () {
     console.log('[main.js] Received proactive parse request for:', url);
     updateViewBounds(true);
     if (mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.webContents.send('fast-parse-url', url);
+      mainWindow.webContents.send('fast-parse-url', url);
     }
   });
 
@@ -432,13 +433,13 @@ function createWindow () {
   mainWindow.on('resize', handleResize);
   mainWindow.on('enter-full-screen', handleResize);
   mainWindow.on('leave-full-screen', () => setTimeout(handleResize, 50));
-  
+
   mainWindow.on('minimize', () => {
     if (view) {
       view.setBounds({ x: 0, y: 0, width: 0, height: 0 });
     }
   });
-  
+
   mainWindow.on('restore', () => {
     if (view) {
       updateViewBounds(true);
@@ -449,7 +450,7 @@ function createWindow () {
       }, 100);
     }
   });
-  
+
   mainWindow.on('show', () => {
     if (view) {
       updateViewBounds(true);
@@ -467,7 +468,7 @@ app.whenReady().then(async () => {
   await session.defaultSession.clearCache();
 
   const userAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
-  
+
   session.defaultSession.webRequest.onBeforeSendHeaders((details, callback) => {
     details.requestHeaders['User-Agent'] = userAgent;
     callback({ requestHeaders: details.requestHeaders });
@@ -500,7 +501,7 @@ app.whenReady().then(async () => {
   }
 
   createWindow();
-  
+
   if (!cacheIsValid) {
     console.log('Pre-rendering cache is stale or missing. Clearing cache and re-rendering.');
     await session.defaultSession.clearCache();
@@ -540,7 +541,7 @@ function checkUpdate() {
   // if (isDev) {
   //   autoUpdater.forceDevUpdateConfig = true;
   // }
-  
+
   autoUpdater.on('update-available', (info) => {
     mainWindow.webContents.send('update-available', info);
   });
