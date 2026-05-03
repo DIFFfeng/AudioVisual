@@ -1,5 +1,5 @@
 {
-  "name": "audiovisual",
+  "name": "fengvie",
   "version": "1.0.8",
   "description": "The key to unlock all streams.",
   "main": "main.js",
@@ -12,7 +12,7 @@
     "dist:all": "electron-builder --win --mac --linux"
   },
   "author": {
-    "name": "AudioVisual",
+    "name": "fengvie",
     "email": "fenghaoran60@gmail.com"
   },
   "license": "UNLICENSED",
@@ -30,9 +30,9 @@
     "publish": {
       "provider": "github",
       "owner": "RemotePinee",
-      "repo": "AudioVisual"
+      "repo": "fengvie"
     },
-    "productName": "AudioVisual",
+    "productName": "fengvie",
     "files": [
       "main.js",
       "index.html",
@@ -43,10 +43,10 @@
         "target": "nsis",
         "arch": ["x64"]
       },
-      "icon": "assets/images/icon-512.png",
+      "icon": "assets/images/icon.png",
       "requestedExecutionLevel": "asInvoker",
       "verifyUpdateCodeSignature": false,
-      "publisherName": "AudioVisual",
+      "publisherName": "fengvie",
       "artifactName": "${productName}-${version}-${arch}.${ext}"
     },
     "mac": {
@@ -56,7 +56,7 @@
           "arch": ["x64", "arm64"]
         }
       ],
-      "icon": "assets/images/icon-512.png",
+      "icon": "assets/images/icon.png",
       "category": "public.app-category.entertainment"
     },
     "linux": {
@@ -66,7 +66,7 @@
           "arch": ["x64"]
         }
       ],
-      "icon": "assets/images/icon-512.png",
+      "icon": "assets/images/icon.png",
       "category": "AudioVideo"
     },
     "compression": "maximum",
